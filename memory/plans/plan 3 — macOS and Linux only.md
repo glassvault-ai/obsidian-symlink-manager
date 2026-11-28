@@ -18,7 +18,7 @@ Symlink Manager supports macOS and Linux, as the original community submission d
 
 - **macOS and Linux:** no change. Same commands, settings, recovery and link behaviour as 1.0.3.
 - **Windows:** the plugin loads and shows one notice per load: Symlink Manager supports macOS and Linux only, so on Windows it makes no changes and leaves existing links as they are. Nothing else happens. No settings tab, ribbon icon or commands are registered. The plugin never creates, changes or removes a link, never reconciles saved preferences, and never reads or writes its recovery snapshots, initialization marker or legacy `data.json`.
-- **A current Windows user updating from 1.0.3:** after the update, the notice appears at startup and the plugin's settings tab and commands are gone. Existing junctions in the vault stay and keep working in Obsidian. Saved mappings and recovery files stay untouched on disk. To stop the notice, disable or uninstall the plugin. Uninstalling removes the plugin folder (including its recovery files) but not the links. To remove a link itself, delete only the link (for example `rmdir <link>` without `/s` in a command prompt), never the contents. The README says this.
+- **A current Windows user updating from 1.0.3:** after the update, the notice appears at startup and the plugin's settings tab and commands are gone. 1.0.4 leaves existing junctions in the vault untouched. Saved mappings and recovery files stay untouched on disk. To stop the notice, disable or uninstall the plugin. Uninstalling removes the plugin folder (including its recovery files) but not the links. Removing a link itself follows the README's Windows section: confirm the vault-side junction first, then remove only that link, never its contents.
 
 **Edge cases:**
 - Windows with saved enabled mappings whose junctions are missing → nothing is recreated.
@@ -58,4 +58,4 @@ Symlink Manager supports macOS and Linux, as the original community submission d
 
 ### Phase 1: Windows refusal, CI matrix, docs
 
-All of the above in one phase, committed and pushed to the feature branch. Then a Sol code review.
+All of the above in one phase.

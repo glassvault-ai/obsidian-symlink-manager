@@ -67,7 +67,14 @@ The known full-metadata-wipe limitation above remains in 1.0.3 and 1.0.4. For 1.
 
 Symlink Manager supports macOS and Linux only. On Windows, version 1.0.4 and later loads and shows one notice saying so, then does nothing else. It registers no settings tab, ribbon icon or commands. It never creates, changes or removes a link, never reconciles saved preferences, and never reads or writes its recovery snapshots, initialization marker or legacy `data.json`.
 
-If you used 1.0.3 on Windows, after updating the notice appears at startup and the plugin's settings tab and commands are gone. Existing junctions in the vault stay and keep working in Obsidian. Saved mappings and recovery files stay on disk, untouched. To stop the notice, disable or uninstall the plugin. Uninstalling removes the plugin folder, including its recovery files, but not the links. To remove a link itself, delete only the link, never its contents: for example `rmdir <link>` without `/s` in Command Prompt.
+If you used 1.0.3 on Windows, after updating the notice appears at startup and the plugin's settings tab and commands are gone. 1.0.4 leaves existing junctions in the vault untouched. Saved mappings and recovery files stay on disk, untouched. To stop the notice, disable or uninstall the plugin. Uninstalling removes the plugin folder, including its recovery files, but not the links.
+
+To remove a link itself, delete only the vault-side link, never its contents or the source folder:
+
+1. In Command Prompt, open the link's parent folder inside the vault and run `dir /a:l`. It lists reparse points such as junctions. Confirm the entry is the expected junction and points at the expected source.
+2. Run `rmdir "C:\path\to\vault\junction"` with the vault-side path, without `/s`. `/s` deletes a directory tree with all its files.
+
+If you are unsure that the entry is the expected junction, stop and do not delete anything. See Microsoft's [`dir`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dir) and [`rmdir`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rmdir) command references.
 
 ## Installation
 

@@ -20,7 +20,7 @@ The gate uses `process.platform === "win32"`, the same signal `files.ts` and `st
 
 `candidate.yml` validates on ubuntu-latest and macos-latest only. The README's Windows section tells users how to stop the notice and how to remove a link without deleting its contents.
 
-Enforced by: tests/windows.test.cjs. It loads a vault with real state under a win32 host and requires a byte-identical tree, then loads the same vault natively, which must change it. Moving the gate after the storage open fails the test.
+Enforced by: tests/windows.test.cjs. It loads a vault with real state under a win32 host and requires a byte-identical tree, then loads the same vault natively, which must change it. The test also requires that the vault adapter and `loadData` are never reached. Moving the gate after the storage open, or calling `loadData` before it, fails the test.
 
 Related:
 [[Platform Detection Symlinks vs Windows Junctions]]

@@ -23,10 +23,14 @@ test('on Windows the plugin shows one notice and never touches links, snapshots,
  for(const name of ['symlink-manager-state.initialized','data.json'])assert(before[path.relative(f.root,path.join(plugin,name))],name);
  assert.equal(before['vault/kept'],`link:${f.source}`);assert.equal(before['vault/missing'],undefined);
 
- const w=host(f.root,legacy,'win32');await w.plugin.onload();
+ const w=host(f.root,legacy,'win32'),reached=[],adapter=w.app.vault.adapter;
+ Object.defineProperty(w.app.vault,'adapter',{get(){reached.push('adapter');return adapter;}});
+ w.plugin.loadData=async()=>{reached.push('loadData');return legacy;};
+ await w.plugin.onload();
  assert.deepEqual(w.notices,['Symlink Manager supports macOS and Linux only. On Windows it makes no changes and leaves existing links as they are.']);
  assert.equal(w.plugin.settingTab,undefined);assert.deepEqual(w.plugin.commands,[]);assert.deepEqual(w.plugin.ribbons,[]);
  w.plugin.onunload();
+ assert.deepEqual(reached,[]);
  assert.deepEqual(await tree(f.root),before);
 
  const native=host(f.root,legacy);await native.plugin.onload();native.plugin.onunload();
