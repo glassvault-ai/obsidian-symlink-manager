@@ -62,3 +62,18 @@ Obsidian's community scorecard runs `npm run build` on a clean copy of the relea
 - **Public repo:** commits, plan and notes contain architectural facts only. No personal paths, session ids or coordination details.
 
 **Does not touch:** anything under `src/reliability/`, settings or modal behaviour, persistence, the API floor, the CI attestation logic, tags, releases, `main`, and any existing plugin installation.
+
+## Addendum: scanner type resolution (2026-11-28)
+
+**Problem.** A directory preview scan of the 1.0.4 candidate still listed 267 `@typescript-eslint/no-unsafe-*` warnings, all on Node `fs`/`path`/`crypto` values. The scanner type-checks with TypeScript 6, which no longer includes `@types/*` packages implicitly. This tsconfig sets no `types`, so `@types/node` never enters the program and every Node value becomes an error type. Reproduced exactly with TypeScript 6.0.3: same counts, same 84 source lines. The locked TypeScript 5.9.3 still includes the package implicitly, which is why local lint showed 0.
+
+**Change.** Add `"types": ["node"]` to `compilerOptions` in `tsconfig.json`. No source change.
+
+**Acceptance.**
+- Under TypeScript 6.0.3 (temporary, unsaved install on a git-archive copy), lint reports 0 `no-unsafe-*` findings. Under the locked 5.9.3, typecheck, lint, tests, `release:check` and `check:clean-build` are unchanged.
+- Root `main.js` stays byte-identical to the published 1.0.3 asset.
+- `KNOWN-ISSUES.md` marks the `no-unsafe-*` line as fixed locally, pending a directory preview scan.
+
+**Fallback (not in this change).** If a new preview still lists the warnings, the scanner is using its own tsconfig. Then a `/// <reference types="node" />` line at the top of `src/main.ts` is the next step. It was tested with TypeScript 6 and gives 0 warnings with bytes unchanged, but it touches `src/`, so it needs its own OK.
+
+**Not addressed.** TypeScript 6's own `tsc` rejects two options in this tsconfig (`baseUrl`, `moduleResolution: node`). That only matters if a build ever runs TypeScript 6 instead of the locked version. Log it in `KNOWN-ISSUES.md`.
