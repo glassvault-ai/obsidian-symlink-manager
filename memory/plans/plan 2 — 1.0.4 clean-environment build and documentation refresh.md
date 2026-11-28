@@ -65,7 +65,7 @@ Obsidian's community scorecard runs `npm run build` on a clean copy of the relea
 
 ## Addendum: scanner type resolution (2026-11-28)
 
-**Problem.** A directory preview scan of the 1.0.4 candidate still listed 267 `@typescript-eslint/no-unsafe-*` warnings, all on Node `fs`/`path`/`crypto` values. The scanner type-checks with TypeScript 6, which no longer includes `@types/*` packages implicitly. This tsconfig sets no `types`, so `@types/node` never enters the program and every Node value becomes an error type. Reproduced exactly with TypeScript 6.0.3: same counts, same 84 source lines. The locked TypeScript 5.9.3 still includes the package implicitly, which is why local lint showed 0.
+**Problem.** The 1.0.3 scorecard lists 267 `@typescript-eslint/no-unsafe-*` warnings, all on Node `fs`/`path`/`crypto` values. The owner-dashboard preview of bb6ead2, read on 2026-11-28, listed the same five rule groups on the same source lines; that preview was not counted. The warnings match a TypeScript program without `@types/node`, where every Node value becomes an error type. Locally, a lint without it reproduces the 1.0.3 scorecard's 267 exactly, with the same counts and the same 84 source lines. That happens under TypeScript 6.0.3 with this tsconfig, which sets no `types`, and also under 5.9.3 with `types: []`. The scanner's TypeScript version is unknown. TypeScript 6, which no longer includes `@types/*` packages implicitly, is one explanation consistent with the scorecard. The locked 5.9.3 with this tsconfig still includes the package implicitly, which is why local lint showed 0.
 
 **Change.** Add `"types": ["node"]` to `compilerOptions` in `tsconfig.json`. No source change.
 
@@ -74,6 +74,6 @@ Obsidian's community scorecard runs `npm run build` on a clean copy of the relea
 - Root `main.js` stays byte-identical to the published 1.0.3 asset.
 - `KNOWN-ISSUES.md` marks the `no-unsafe-*` line as fixed locally, pending a directory preview scan.
 
-**Fallback (not in this change).** If a new preview still lists the warnings, the scanner is using its own tsconfig. Then a `/// <reference types="node" />` line at the top of `src/main.ts` is the next step. It was tested with TypeScript 6 and gives 0 warnings with bytes unchanged, but it touches `src/`, so it needs its own OK.
+**If the warnings persist.** Check whether the scanner reads the changed tsconfig and resolves `@types/node`. A possible fallback is a `/// <reference types="node" />` line at the top of `src/main.ts`. It was tested with TypeScript 6.0.3 and gives 0 warnings with bytes unchanged, but it touches `src/`.
 
 **Not addressed.** TypeScript 6's own `tsc` rejects two options in this tsconfig (`baseUrl`, `moduleResolution: node`). That only matters if a build ever runs TypeScript 6 instead of the locked version. Log it in `KNOWN-ISSUES.md`.

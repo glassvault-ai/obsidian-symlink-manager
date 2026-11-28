@@ -18,4 +18,4 @@ The eslint-plugin-obsidianmd recommended config uses extends: [tseslint.configs.
 Related:
 [[eslint-plugin-obsidianmd Official Obsidian Community Plugin ESLint Rules]]
 [[Obsidian ESLint require() and Electron access for desktop-only plugins]]
-- {extended-by}[[The scorecard's no-unsafe warnings come from TypeScript 6 no longer loading @types-node implicitly]]: typed lint under the scanner's TypeScript 6 needs Node types named explicitly
+- {extended-by}[[The scorecard's no-unsafe warnings match a TypeScript program without @types-node]]: typed lint needs Node types named explicitly when the program does not load them implicitly
