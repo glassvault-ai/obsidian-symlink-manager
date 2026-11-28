@@ -2,12 +2,12 @@
 
 Link an external directory into an Obsidian desktop vault and manage its pointer from settings. Edits to linked notes change the original files. Disabling or removing a managed link removes its pointer, not its source contents.
 
-Version **1.0.4** changes build tooling and documentation only; runtime behavior is the same as 1.0.3, which fixed reliability and modal failures in 1.0.2. See [CHANGELOG.md](CHANGELOG.md) for changes and upgrade cautions. Install it from Obsidian's community plugin browser.
+Symlink Manager supports macOS and Linux. From version **1.0.4** it makes no changes on Windows; see [Windows](#windows). On macOS and Linux, 1.0.4 keeps the link and recovery behavior of 1.0.3, which fixed reliability and modal failures in 1.0.2, and changes build tooling and documentation. See [CHANGELOG.md](CHANGELOG.md) for changes and upgrade cautions. Install it from Obsidian's community plugin browser.
 
 ## Requirements and limits
 
 - API minimum: Obsidian **1.2.3**, established from the APIs used, including the settings controls. Native UI behavior on that minimum version remains untested; bounded macOS native smoke passed on runtime 1.14.5. The imperative dashboard does not yet integrate with the settings search introduced in 1.13.
-- Desktop only. The implementation uses directory symlinks on macOS/Linux and junctions on Windows. Native validation status is recorded in [VALIDATION.md](VALIDATION.md); an implemented Windows path is not proof that every Windows volume is tested.
+- Desktop only, on macOS and Linux. The plugin uses directory symlinks. Windows is not supported; see [Windows](#windows). Native validation status is recorded in [VALIDATION.md](VALIDATION.md).
 - Sources must be accessible directories, disjoint from the vault and other configured sources. Canonical aliases and overlapping source roots are rejected. A destination must be a real folder beneath the vault's canonical root; placing links inside an existing linked folder is rejected.
 - Portable names exclude dot/dot-dot, separators, reserved device names, trailing periods/spaces and control characters. Destination names are reserved case-insensitively for portability; source identity does not blindly lowercase paths.
 - Arbitrary nested unmanaged symlinks inside source trees are not recursively scanned. Another program changing paths concurrently can invalidate filesystem observations; checks are not an atomic cross-process lock. Run only one manager for a given vault at a time.
@@ -61,7 +61,13 @@ Version 1.0.4 maps to Obsidian 1.2.3 in `versions.json`; historical mappings rem
 2. Replace only `main.js`, `manifest.json` and `styles.css` from the same approved release. Retain this vault's own settings. An empty legacy mapping list starts empty; valid existing mappings retain their enabled preference. Startup may create or remove verified pointers to match those saved preferences, so review the backup before upgrading a vault with mappings.
 3. On first load, inspect the settings rows and recovery messages before making changes. Unavailable sources stay listed. Conflicts are preserved for review. Preserve the new initialization marker and both recovery snapshots alongside future backups; do not delete them as a reset or blindly downgrade with stale 1.0.2 settings.
 
-The known full-metadata-wipe limitation above remains in 1.0.3 and 1.0.4. For 1.0.3, native smoke passed on macOS with Obsidian runtime 1.14.5; it is not minimum-version, second-Mac, Windows or Linux Obsidian GUI acceptance. The 1.0.3 OS CI validation jobs and all three 1.0.3 release-asset attestations passed; see the [release ledger](VALIDATION.md#published-release-and-installed-behavior). 1.0.4 has the same runtime bytes; its build tooling has only the [local results](VALIDATION.md#104-build-tooling-and-documentation) so far.
+The known full-metadata-wipe limitation above remains in 1.0.3 and 1.0.4. For 1.0.3, native smoke passed on macOS with Obsidian runtime 1.14.5; it is not minimum-version, second-Mac, Windows or Linux Obsidian GUI acceptance. The 1.0.3 OS CI validation jobs and all three 1.0.3 release-asset attestations passed; see the [release ledger](VALIDATION.md#published-release-and-installed-behavior). 1.0.4 adds the Windows refusal; on macOS and Linux its link and recovery behavior is unchanged. It has only the [local results](VALIDATION.md#104-build-tooling-and-documentation) so far.
+
+## Windows
+
+Symlink Manager supports macOS and Linux only. On Windows, version 1.0.4 and later loads and shows one notice saying so, then does nothing else. It registers no settings tab, ribbon icon or commands. It never creates, changes or removes a link, never reconciles saved preferences, and never reads or writes its recovery snapshots, initialization marker or legacy `data.json`.
+
+If you used 1.0.3 on Windows, after updating the notice appears at startup and the plugin's settings tab and commands are gone. Existing junctions in the vault stay and keep working in Obsidian. Saved mappings and recovery files stay on disk, untouched. To stop the notice, disable or uninstall the plugin. Uninstalling removes the plugin folder, including its recovery files, but not the links. To remove a link itself, delete only the link, never its contents: for example `rmdir <link>` without `/s` in Command Prompt.
 
 ## Installation
 

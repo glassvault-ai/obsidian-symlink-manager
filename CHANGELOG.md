@@ -2,8 +2,10 @@
 
 ## 1.0.4 — 2026-11-28
 
-Build tooling and documentation only. No runtime source changed; the production `main.js` bytes are identical to 1.0.3.
+Symlink Manager now supports macOS and Linux only. `main.js` changes for the Windows refusal; on macOS and Linux, link and recovery behavior is the same as 1.0.3.
 
+- On Windows the plugin shows one notice and makes no changes: no settings tab, ribbon icon or commands, no link changes, and no reads or writes of its recovery files or `data.json`. Existing junctions and saved files stay as they are. The README explains how to stop the notice and remove a link safely.
+- The candidate workflow validates on Linux and macOS runners only.
 - `npm run build` no longer needs git. It type-checks and writes `main.js` to the checkout root, so it works on an extracted source copy such as the community directory's build verification.
 - The release candidate build moved to `npm run candidate`. It still records the source commit and refuses to run without git, now before writing any output.
 - Added `npm run check:clean-build`: builds a git-less archive of `HEAD` and checks that its root `main.js` matches the candidate bytes for the same commit.

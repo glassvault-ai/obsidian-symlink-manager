@@ -20,6 +20,10 @@ export default class SymlinkManagerPlugin extends Plugin {
 
 	async onload(): Promise<void> {
 		this.unloaded = false;
+		if (process.platform === "win32") {
+			new Notice("Symlink Manager supports macOS and Linux only. On Windows it makes no changes and leaves existing links as they are.");
+			return;
+		}
 		const adapter = this.app.vault.adapter;
 		if (!(adapter instanceof FileSystemAdapter)) throw new Error("This plugin requires a desktop filesystem vault");
 		const base = adapter.getBasePath();
