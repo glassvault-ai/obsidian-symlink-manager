@@ -9,7 +9,7 @@ tags:
 - junctions
 scope: project
 created_at: 2026-02-15T01:25:00.718487Z
-updated_at: 2026-05-09T23:21:28.51216Z
+updated_at: 2026-11-28T17:06:34.997501Z
 created_by: ai-agent
 ---
 
@@ -19,3 +19,4 @@ Related:
 [[Node.js fs Module Availability in Obsidian Desktop]]
 [[Symlink vs Directory Detection with lstatSync]]
 [[The Create Symlink Flow]]
+- {constrained-by}[[Symlink Manager makes no changes on Windows, so onload refuses before any storage or link work]]: the junction branch is unreachable from 1.0.4 because onload refuses on win32
