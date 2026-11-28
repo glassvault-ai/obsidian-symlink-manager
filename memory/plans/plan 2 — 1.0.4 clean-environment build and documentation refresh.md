@@ -14,6 +14,7 @@ updated_at: 2026-11-26T18:43:49.472484Z
 **Project:** Symlink Manager (`obsidian-symlink-plugin`)
 **Branch:** `fix/scanner-build-1.0.4` (from main `da3906a`, released 1.0.3 content)
 **Tags:** plan
+**Result:** Shipped in 1.0.4 (tag `1.0.4` → `e1f4752`, 2026-11-28); the directory's release scan reproduced `main.js` byte-for-byte and no longer lists the `no-unsafe-*` warnings.
 
 ---
 

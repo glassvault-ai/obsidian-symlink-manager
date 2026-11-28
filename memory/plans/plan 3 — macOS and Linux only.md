@@ -1,6 +1,7 @@
 ---
-status: planned
+status: implemented
 created_at: 2026-11-28T17:30:00Z
+updated_at: 2026-11-28T17:32:25.158912Z
 ---
 
 # Plan: macOS and Linux only
@@ -9,6 +10,7 @@ created_at: 2026-11-28T17:30:00Z
 **Project:** Symlink Manager (`obsidian-symlink-plugin`)
 **Branch:** `fix/mac-linux-only` (from main `f329bc3`, the untagged 1.0.4 metadata)
 **Tags:** plan
+**Result:** Shipped in 1.0.4 (tag `1.0.4` → `e1f4752`, 2026-11-28): the Windows refusal, its host test and the Linux and macOS candidate matrix; no native Windows or Obsidian GUI run.
 
 ## Purpose
 
