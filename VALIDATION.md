@@ -130,7 +130,7 @@ Local results on macOS, Node 24.22.3:
 | `npm run release:check` | Passed for 1.0.4 / minimum 1.2.3; historical mappings unchanged |
 | `npm run check:clean-build` | `git archive HEAD` copy with git disabled: `npm ci --ignore-scripts` and `npm run build` exit 0. Root `main.js` equals the candidate's `main.js` for the same clean commit. `candidate.mjs` in the copy exits non-zero with the git error and prints nothing. Mutations that restore the git-dependent build, change the root build options, or let the candidate swallow git errors each fail the check |
 
-No file under `src/` changed. The root `main.js` SHA-256 is `92e0ab9e17e08b831fbd95e26d007d18d8608f83224f46b75e0739589b349f0d`, the published 1.0.3 asset hash; `styles.css` is also unchanged. Only `manifest.json` has new version bytes. Whether the directory scan passes, and whether its `no-unsafe-*` warnings clear, is shown only by the directory's own preview scan; neither is claimed here. No CI run, release, tag or installation was made for 1.0.4.
+No file under `src/` changed. The root `main.js` SHA-256 is `92e0ab9e17e08b831fbd95e26d007d18d8608f83224f46b75e0739589b349f0d`, the published 1.0.3 asset hash; `styles.css` is also unchanged. Only `manifest.json` has new version bytes. `tsconfig.json` now names `"types": ["node"]`. On a `git archive` copy with a temporary TypeScript 6.0.3, lint reports 0 `no-unsafe-*` findings, against 267 with the previous tsconfig. Whether the directory scan passes, and whether its `no-unsafe-*` warnings clear, is shown only by the directory's own scan; neither is claimed here. These are local results. Release CI, attestations, the tag and installation for 1.0.4 are not recorded here.
 
 ## Remaining limits and follow-up
 
