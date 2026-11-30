@@ -1,7 +1,7 @@
 ---
-note_id: 20260215-1717-426df3d4
+note_id: 20260215-1717-010a955c
 type: decision
-status: active
+status: archived
 tags:
 - vault-conventions
 - metadata
@@ -13,6 +13,8 @@ created_at: 2026-02-15T17:17:35.487266Z
 updated_at: 2026-05-09T23:21:28.521708Z
 created_by: ai-agent
 ---
+
+> **Archived (2026-11-30).** A duplicate of the global vault's "Vault note status field conventions" in `1-Projects/references`, which keeps the shared note_id 20260215-1717-426df3d4. This copy has the same body and got a fresh id so the two no longer collide. The status rules are global conventions, so read the global copy.
 
 ## Summary
 The vault note 'status' field tracks current reality using 4-5 lightweight values: 'active', 'outdated' (for facts/lessons), or 'active', 'implemented', 'superseded' (for decisions). Update status when implementing, fixing, refactoring, or replacing decisions, linking to replacements for superseded decisions.

@@ -23,6 +23,8 @@ A fix has to name Node types explicitly. `tsconfig.json` now sets `"types": ["no
 
 TypeScript 6 also makes `tsc` fail on this tsconfig, with TS5101 for `baseUrl` and TS5107 for `moduleResolution` node10. That matters only if a build runs TypeScript 6 instead of the locked version.
 
+The scorecard page's rendered data can be read with plain `curl`: its React payload holds the per-rule counts and the file:line links, so the counts above can be checked without a browser (found 2026-11-26).
+
 Related:
 [[Obsidian's scorecard build verification runs npm run build without a git checkout, so Symlink Manager's git-dependent build fails]]
 [[eslint-plugin-obsidianmd flat config requires tseslint.config() wrapper and globals]]

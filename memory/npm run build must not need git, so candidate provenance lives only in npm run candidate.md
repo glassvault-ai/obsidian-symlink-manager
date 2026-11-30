@@ -26,5 +26,5 @@ Enforced by: npm run check:clean-build
 
 Related:
 [[Reviewed release assets must be bound to their source commit]]
-[[Obsidian's scorecard build verification runs npm run build without a git checkout, so Symlink Manager's git-dependent build fails]]
+{supersedes}[[Obsidian's scorecard build verification runs npm run build without a git checkout, so Symlink Manager's git-dependent build fails]]
 - {extends}[[Reviewed release assets must be bound to their source commit]]: the candidate path is where that binding is recorded; the scanner build is separate
